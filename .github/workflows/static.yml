@@ -18,10 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-fund
-      - name: Security audit (fails the build on high or critical issues)
+          cache: npm
+      - name: Clean install (Linux binaries, from package-lock.json)
+        run: |
+          rm -rf node_modules dist
+          npm ci --no-fund
+      - name: Security audit (fails on high or critical)
         run: npm audit --audit-level=high
-      - run: npm run build
+      - name: Build
+        run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

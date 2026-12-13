@@ -8,23 +8,24 @@ function setMeta(attr, key, value) {
   el.setAttribute('content', value);
 }
 
-/** Updates title, description, canonical and social tags for every route. */
+/** Sets title, description, canonical and social tags. Pages without a static SEO entry pass `override`. */
 export function useSeo(override) {
   const { pathname } = useLocation();
   useEffect(() => {
     const clean = pathname.replace(/\/$/, '') || '/';
     const entry = override || SEO[clean];
-    if (!entry) return; // pages without a static entry set their own (solution detail, 404)
+    if (!entry) return;
     const [title, desc] = entry;
+    const url = `${SITE_URL}${clean === '/' ? '/' : `${clean}/`}`;
     document.title = title;
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', desc);
-    setMeta('property', 'og:url', `${SITE_URL}${clean === '/' ? '/' : clean}`);
+    setMeta('property', 'og:url', url);
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', desc);
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
-    link.href = `${SITE_URL}${clean === '/' ? '/' : clean}`;
-  }, [pathname, override]);
+    link.href = url;
+  }, [pathname, override?.[0]]);
 }

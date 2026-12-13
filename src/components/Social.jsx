@@ -7,7 +7,6 @@ const PATHS = {
   youtube: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.3V8.7L15.5 12l-5.75 3.3Z',
   mail: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.8 2 8.2 5.6L20.2 7H3.8Z',
 };
-
 export default function Social({ className = '' }) {
   return (
     <ul className={`flex flex-wrap gap-2.5 ${className}`} aria-label="V Pilot on social media">

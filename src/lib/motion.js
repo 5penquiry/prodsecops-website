@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+/** Adds `is-visible` once the element enters the viewport. */
 export function useReveal(options = {}) {
   const ref = useRef(null);
   useEffect(() => {
@@ -40,4 +41,18 @@ export function useCycle(length, ms = 2600) {
     return () => clearInterval(t);
   }, [length, ms, reduced, paused]);
   return [i, setI, setPaused];
+}
+
+/** True once the element has been seen; drives one-shot sequences such as the leadership view. */
+export function useInView(threshold = 0.3) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setSeen(true); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, seen];
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo, { Emblem } from './Logo';
-import { Icon } from './Motifs';
+import Icon from './Icon';
 import { NAV, CONSOLE_URL } from '../data/content';
 
 function Chevron({ open }) {
@@ -36,7 +36,7 @@ function MegaPanel({ item, open }) {
             ))}
           </div>
           <div className="border-l border-navy/10 bg-paper p-6">
-            <div className="flex h-full flex-col rounded-2xl border-t-4 border-gold bg-white p-6 shadow-sm">
+            <div className="card flex h-full flex-col">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">{item.feature.kicker}</p>
               <p className="mt-3 text-xl font-bold leading-snug text-navy">{item.feature.title}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-mist">{item.feature.body}</p>
@@ -64,7 +64,7 @@ export default function Header() {
   }, []);
   const enter = (label) => { clearTimeout(closeTimer.current); setOpenMenu(label); };
   const leave = () => { closeTimer.current = setTimeout(() => setOpenMenu(null), 160); };
-  const isActive = (to) => location.pathname === to || location.pathname.startsWith(`${to}/`);
+  const isActive = (to) => to !== '/' && (location.pathname === to || location.pathname.startsWith(`${to}/`));
   const navCls = 'nav-item flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-navy/90 transition hover:text-navy';
   return (
     <header className="fixed inset-x-0 top-0 z-50" ref={navRef}>
@@ -88,7 +88,7 @@ export default function Header() {
           </ul>
           <div className="hidden items-center gap-2.5 border-l border-navy/10 pl-4 lg:flex">
             <a href={CONSOLE_URL} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-navy/20 bg-white/70 px-3.5 py-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-navy shadow-sm transition hover:border-navy hover:bg-white"><Icon name="lock" className="h-3.5 w-3.5" />Sign in</a>
-            <Link to="/contact" className="btn-gold whitespace-nowrap !rounded-lg !px-4 !py-2 text-[11.5px] uppercase tracking-[0.1em]">Get started</Link>
+            <Link to="/pilot" className="btn-gold whitespace-nowrap !rounded-lg !px-4 !py-2 text-[11.5px] uppercase tracking-[0.1em]">Book a pilot</Link>
           </div>
           <button type="button" className="ml-auto rounded-lg p-2 text-navy lg:hidden" aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">{mobile ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
@@ -102,7 +102,7 @@ export default function Header() {
                 {mobileSection === item.label && <ul className="pb-3">{item.columns.flatMap((c) => c.items).map((sub) => <li key={sub.label}><Link to={sub.to} className="block py-2 pl-3 text-sm text-ink">{sub.label}</Link></li>)}</ul>}
               </div>
             ))}
-            <div className="mt-5 flex gap-3"><a href={CONSOLE_URL} className="btn-outline flex-1">Sign in</a><Link to="/contact" className="btn-gold flex-1">Get started</Link></div>
+            <div className="mt-5 flex gap-3"><a href={CONSOLE_URL} className="btn-outline flex-1">Sign in</a><Link to="/pilot" className="btn-gold flex-1">Book a pilot</Link></div>
           </div>
         </div>
       </nav>

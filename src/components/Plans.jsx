@@ -1,22 +1,23 @@
 import { Fragment, useState } from 'react';
 import Reveal from './Reveal';
 import { CTA, Check } from './UI';
-import { Icon } from './Motifs';
-import { MODELS, BANDS, NEEDS, PLAN_MATRIX } from '../data/content';
+import { Icon } from './Icon';
+import { MODELS, BANDS, NEEDS, PLAN_MATRIX, PILOT_CTA } from '../data/content';
 
-export function PlanCards({ compact = false }) {
+export function PlanCards() {
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {MODELS.map((m, i) => (
-        <Reveal key={m.key} id={m.key} delay={i * 120} className={`relative flex flex-col rounded-2xl p-7 transition duration-300 hover:-translate-y-1 ${m.featured ? 'bg-navy text-white shadow-glow' : 'border border-navy/10 bg-white shadow-sm hover:shadow-lift'}`}>
-          {m.featured && <span className="absolute -top-3 left-7 rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Most chosen</span>}
-          <p className={`text-xs font-bold uppercase tracking-[0.18em] ${m.featured ? 'text-gold-300' : 'text-gold'}`}>Package {i + 1}</p>
-          <h3 className={`mt-2 text-2xl font-extrabold ${m.featured ? 'text-white' : 'text-navy'}`}>{m.name}</h3>
+        <Reveal key={m.key} id={m.key} delay={i * 120} className={m.featured ? 'relative flex flex-col overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-navy to-navy-950 p-7 text-white shadow-glow' : 'card card-hover flex flex-col !p-7'}>
+          {m.featured && <span className="absolute right-5 top-5 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Most chosen</span>}
+          <span className={m.featured ? 'inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-gold-300' : 'icon-tile'}><Icon name={m.key === 'managed' ? 'layers' : m.key === 'governed' ? 'doc' : 'apps'} className="h-5 w-5" /></span>
+          <p className={`mt-5 text-xs font-bold uppercase tracking-[0.18em] ${m.featured ? 'text-gold-300' : 'text-gold-600'}`}>Package {i + 1} · {m.goal}</p>
+          <h3 className={`mt-1 text-2xl font-extrabold ${m.featured ? 'text-white' : 'text-navy'}`}>{m.name}</h3>
           <p className={`mt-2 font-semibold ${m.featured ? 'text-slate-100' : 'text-ink'}`}>{m.line}</p>
           <p className={`mt-2 text-sm ${m.featured ? 'text-slate-300' : 'text-mist'}`}>{m.for}</p>
-          {!compact && <ul className={`mt-6 flex-1 space-y-2.5 text-sm ${m.featured ? '' : 'text-ink'}`}>{m.highlights.map((h) => <Check key={h} dark={m.featured}>{h}</Check>)}</ul>}
+          <ul className={`mt-6 flex-1 space-y-2.5 text-sm ${m.featured ? '' : 'text-ink'}`}>{m.highlights.map((h) => <Check key={h} dark={m.featured}>{h}</Check>)}</ul>
           <p className={`mt-6 border-t pt-4 text-sm italic ${m.featured ? 'border-white/15 text-gold-300' : 'border-navy/10 text-gold-600'}`}>{m.message}</p>
-          <div className="mt-6"><CTA to={`/contact?plan=${m.key}`} variant={m.featured ? 'gold' : 'outline'}>Talk to V Pilot</CTA></div>
+          <div className="mt-6"><CTA to={`/contact?plan=${m.key}`} variant={m.featured ? 'gold' : 'outline'}>Request a proposal</CTA></div>
         </Reveal>
       ))}
     </div>
@@ -25,7 +26,7 @@ export function PlanCards({ compact = false }) {
 export function BandStrip() {
   return (
     <div className="grid gap-3 sm:grid-cols-4">
-      {BANDS.map((b, i) => <Reveal key={b.key} delay={i * 80} className={`rounded-xl border p-4 text-center ${b.key === 'beyond' ? 'border-dashed border-navy/20' : 'border-navy/10 bg-white'}`}><p className="text-lg font-extrabold text-navy">{b.name}</p><p className="text-sm text-mist">{b.range}</p></Reveal>)}
+      {BANDS.map((b, i) => <Reveal key={b.key} delay={i * 80} className={b.key === 'beyond' ? 'rounded-xl border border-dashed border-navy/20 p-4 text-center' : 'card !p-4 text-center'}><p className="text-lg font-extrabold text-navy">{b.name}</p><p className="text-sm text-mist">{b.range}</p></Reveal>)}
     </div>
   );
 }
@@ -50,7 +51,7 @@ export function PlanSelector() {
             </div>
           </fieldset>
           <fieldset className={`mt-8 transition duration-500 ${band ? 'opacity-100' : 'pointer-events-none opacity-40'}`} disabled={!band}>
-            <legend className="text-sm font-bold text-navy"><span className="mr-2 text-gold">2</span>What do you need V Pilot to run for you?</legend>
+            <legend className="text-sm font-bold text-navy"><span className="mr-2 text-gold">2</span>What do you need most?</legend>
             <div className="mt-4 space-y-3">
               {NEEDS.map((n) => (
                 <button key={n.key} type="button" aria-pressed={need === n.key} onClick={() => setNeed(n.key)} className="choice flex w-full items-start gap-4 rounded-xl border border-navy/15 bg-white p-4 text-left">
@@ -62,8 +63,8 @@ export function PlanSelector() {
           </fieldset>
         </div>
         <div className="hex-grid relative flex flex-col justify-center bg-navy p-8 text-white sm:p-10" aria-live="polite">
-          {!(band && need) && !beyond && <div><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-2xl font-bold">Answer two questions to see the package that fits.</p><p className="mt-3 text-slate-300">Every package is set up and operated by one V Pilot team on the zPilot Cloud core. Move up at any time.</p></div>}
-          {beyond && <div key="beyond" className="recommend-enter"><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-3xl font-extrabold">Let's design it together.</p><p className="mt-3 text-slate-300">For more than 300 people, V Pilot combines zPilot with PUDICA Autonomy and 5Pilot Govern.</p><div className="mt-8"><CTA to="/contact?plan=enterprise">Talk to an expert</CTA></div></div>}
+          {!(band && need) && !beyond && <div><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-2xl font-bold">Answer two questions to see the package that fits.</p><p className="mt-3 text-slate-300">Most organisations start with a secure workspace pilot before choosing a package.</p></div>}
+          {beyond && <div key="beyond" className="recommend-enter"><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-3xl font-extrabold">Let's design it together.</p><p className="mt-3 text-slate-300">For larger or server-based estates, V Pilot may combine zPilot Cloud with PUDICA Autonomy and 5Pilot Govern.</p><div className="mt-8"><CTA to="/contact?plan=enterprise">Talk to V Pilot</CTA></div></div>}
           {band && need && !beyond && model && (
             <div key={`${band}-${need}`} className="recommend-enter">
               <p className="text-sm font-semibold text-gold-300">Your recommendation</p>
@@ -71,7 +72,7 @@ export function PlanSelector() {
               <p className="mt-2 text-slate-300">{model.name} for {bandObj.range.toLowerCase()}</p>
               <p className="mt-5 font-semibold">{model.line}</p>
               <ul className="mt-5 space-y-2.5 text-sm">{model.highlights.slice(0, 5).map((h) => <Check key={h} dark>{h}</Check>)}</ul>
-              <div className="mt-8 flex flex-wrap gap-3"><CTA to={`/contact?plan=${model.key}&size=${band}`}>Request a proposal</CTA><CTA to="/plans#compare" variant="ghost">Compare packages</CTA></div>
+              <div className="mt-8 flex flex-wrap gap-3"><CTA to={`/contact?plan=${model.key}&size=${band}`}>{PILOT_CTA}</CTA><CTA to="/packages#compare" variant="ghost">Compare packages</CTA></div>
             </div>
           )}
         </div>
@@ -86,10 +87,10 @@ function Cell({ v }) {
 }
 export function PlanMatrix() {
   return (
-    <div id="compare" className="overflow-x-auto rounded-2xl border border-navy/10 bg-white">
+    <div id="compare" className="overflow-x-auto rounded-2xl border border-navy/10 bg-white shadow-soft">
       <table className="w-full min-w-[680px] text-sm">
-        <caption className="sr-only">Comparison of zPilot Managed, Governed and Assured packages</caption>
-        <thead><tr className="bg-navy text-white"><th scope="col" className="px-5 py-4 text-left font-semibold">What V Pilot runs for you</th>{MODELS.map((m) => <th scope="col" key={m.key} className={`w-[20%] px-4 py-4 text-center font-semibold ${m.featured ? 'bg-gold' : ''}`}>{m.short}</th>)}</tr></thead>
+        <caption className="sr-only">Comparison of zPilot Managed, Governed and Assured</caption>
+        <thead><tr className="bg-navy text-white"><th scope="col" className="px-5 py-4 text-left font-semibold">What V Pilot operates for you</th>{MODELS.map((m) => <th scope="col" key={m.key} className={`w-[20%] px-4 py-4 text-center font-semibold ${m.featured ? 'bg-gold' : ''}`}>{m.short}</th>)}</tr></thead>
         <tbody>
           {PLAN_MATRIX.map((r, i) => (
             <Fragment key={r.group || r.feature}>

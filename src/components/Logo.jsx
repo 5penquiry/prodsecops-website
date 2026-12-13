@@ -1,10 +1,7 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
 
-/**
- * zPilot Cloud emblem. Canopy = V Pilot expertise. Five strings = the package.
- * Lamp flame seated in the basket = continuous operation. Hexagon + Z = your zero-trust workspace.
- */
+/** Canopy = V Pilot expertise · five strings = the operating package · basket lamp = continuous operation · core = your workspace. */
 export function Emblem({ className = 'h-12 w-12', reversed = false, float = false, animate = false, ...rest }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [s1, s2, s3] = reversed ? ['#6FA3D8', '#3E78B5', '#4F89C4'] : ['#2A5F96', '#102F51', '#1C4A7A'];
@@ -40,7 +37,6 @@ export function Emblem({ className = 'h-12 w-12', reversed = false, float = fals
   );
 }
 
-/** "zPilot" name with "CLOUD" set to exactly the same width. */
 export function Wordmark({ reversed = false, className = 'h-10' }) {
   return (
     <svg viewBox="0 0 220 86" className={className} role="img" aria-label="zPilot Cloud">

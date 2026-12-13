@@ -1,33 +1,24 @@
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
-import { Icon } from './Motifs';
+import { Icon } from './Icon';
 
-export function SectionHead({ eyebrow, title, lede, center = false, dark = false, className = '', as = 'h2' }) {
-  const H = as;
+export function SectionHead({ eyebrow, title, lede, center = false, dark = false, className = '', id, as: H = 'h2' }) {
   return (
     <Reveal className={`${center ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <H className={`h-section mt-4 ${dark ? 'text-white' : 'text-navy'}`}>{title}</H>
+      <H id={id} className={`h-section mt-4 ${dark ? 'text-white' : 'text-navy'}`}>{title}</H>
       {lede && <p className={`mt-5 text-lg leading-relaxed ${dark ? 'text-slate-300' : 'text-mist'}`}>{lede}</p>}
     </Reveal>
   );
 }
 export function CTA({ to, children, variant = 'gold', className = '' }) {
-  const cls = { gold: 'btn-gold', ghost: 'btn-ghost', navy: 'btn-navy', outline: 'btn-outline' }[variant];
+  const cls = { gold: 'btn-gold', ghost: 'btn-ghost', navy: 'btn-navy', outline: 'btn-outline', goldOutline: 'btn-gold-outline', link: 'btn-link' }[variant];
   const content = (<>{children}<Icon name="arrow" className="h-4 w-4" /></>);
-  if (to.startsWith('http') || to.startsWith('mailto:')) return <a href={to} className={`${cls} ${className}`}>{content}</a>;
+  if (to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('#')) return <a href={to} className={`${cls} ${className}`}>{content}</a>;
   return <Link to={to} className={`${cls} ${className}`}>{content}</Link>;
 }
 export function Check({ children, dark = false }) {
   return <li className="flex items-start gap-3"><span className="tick mt-0.5"><Icon name="check" className="h-3.5 w-3.5" /></span><span className={dark ? 'text-slate-200' : ''}>{children}</span></li>;
-}
-export function GovBundle({ dark = false }) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className={`text-xs font-bold uppercase tracking-[0.16em] ${dark ? 'text-gold-300' : 'text-gold'}`}>Compliance operations with 5Pilot</span>
-      {['Risk', 'Privacy (DPDP)', 'Vendor assessment', 'Audit support'].map((t) => <span key={t} className={`chip ${dark ? 'bg-white/10 text-white' : 'bg-navy/5 text-navy'}`}>{t}</span>)}
-    </div>
-  );
 }
 export function PageHero({ eyebrow, title, lede, children }) {
   return (

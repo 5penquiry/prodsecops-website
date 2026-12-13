@@ -1,12 +1,10 @@
 {
   "name": "prodsecops-website",
   "private": true,
-  "version": "4.1.0",
+  "version": "6.1.0",
   "type": "module",
-  "description": "zPilot Cloud by V Pilot Cyber Solutions - managed zero-trust workspace (prodsecops.com)",
-  "engines": {
-    "node": ">=20.19.0"
-  },
+  "description": "zPilot Cloud by V Pilot Cyber Solutions - the managed secure workspace (prodsecops.com)",
+  "engines": { "node": ">=20.19.0" },
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/postbuild.mjs",
@@ -24,7 +22,5 @@
     "tailwindcss": "^3.4.17",
     "vite": "^7.3.8"
   },
-  "allowScripts": {
-    "esbuild": true
-  }
+  "allowScripts": { "esbuild": true }
 }
