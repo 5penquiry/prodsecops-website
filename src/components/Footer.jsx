@@ -102,8 +102,6 @@ export default function Footer() {
             <Logo reversed />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-slate-400">The managed secure workspace for growing businesses, built on a serverless zero-trust core and operated by V Pilot.</p>
             <ul className="mt-6 space-y-1.5 text-sm">
-              <li><a href={`mailto:${CONTACT_EMAIL}`} className="link-underline text-slate-200 hover:text-white">{CONTACT_EMAIL}</a></li>
-              <li><a href={`mailto:${SUPPORT_EMAIL}`} className="link-underline text-slate-400 hover:text-white">{SUPPORT_EMAIL}</a></li>
               <li><a href={CONSOLE_URL} className="font-semibold text-gold hover:text-gold-300">Sign in to the console</a></li>
             </ul>
             <Social className="mt-6" />
