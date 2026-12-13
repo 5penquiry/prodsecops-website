@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="la" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FA3D8"/><stop offset="1" stop-color="#3E78B5"/></linearGradient>
+    <linearGradient id="ma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C996"/><stop offset="1" stop-color="#B08A4E"/></linearGradient>
+    <linearGradient id="ra" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA3D8"/><stop offset="1" stop-color="#4F89C4"/></linearGradient>
+    <radialGradient id="fa" cx="50%" cy="75%" r="65%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#9BE7F5"/><stop offset="1" stop-color="#00A9C6"/></radialGradient>
+    <radialGradient id="ga" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#00A9C6" stop-opacity="0.55"/><stop offset="1" stop-color="#00A9C6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M100 10 L16 74 Q38 68 58 84 Z" fill="url(#la)"/>
+  <path d="M100 10 L58 84 Q79 72 100 82 Q121 72 142 84 Z" fill="url(#ma)"/>
+  <path d="M100 10 L142 84 Q162 68 184 74 Z" fill="url(#ra)"/>
+  <path d="M16 74 Q38 68 58 84 Q79 72 100 82 Q121 72 142 84 Q162 68 184 74" fill="none" stroke="#102F51" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M16 74 L74 140 M58 84 L87 140 M100 82 L100 106 M142 84 L113 140 M184 74 L126 140" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="100" cy="132" r="24" fill="url(#ga)"/>
+  <polygon points="74,140 126,140 138,164 126,188 74,188 62,164" fill="#FFFFFF"/>
+  <ellipse cx="100" cy="140" rx="19" ry="4.5" fill="none" stroke="#00A9C6" stroke-width="2"/>
+  <path d="M100 108 C89 121 88 133 100 141 C112 133 111 121 100 108Z" fill="url(#fa)" stroke="#102F51" stroke-width="1.2"/>
+  <polygon points="86,151 114,151 114,157 96,177 115,177 115,183 85,183 85,177 103,157 86,157" fill="#102F51"/>
+  <circle cx="127" cy="182" r="10" fill="#5AA83C" stroke="#102F51" stroke-width="2.5"/>
+  <polyline points="122,182 126,186 132,178" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
