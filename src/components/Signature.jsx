@@ -1,15 +1,16 @@
-/* zPilot Cloud signature motion components (v6.0).
+/* NativePilot signature motion components (v1.0, evolved from the V Pilot v6 motion system).
    Each visual explains one layer of the narrative:
-   HeroCanopy · ProblemStage · OperatingOrbit · SixSteps · LeadershipView · GovernancePath · PilotJourney */
+   HeroCanopy · ProblemStage · DesktopModels · SixSteps · ChangeFlow · ScopeLens · OperatingOrbit ·
+   LeadershipView · GovernancePath · PilotJourney */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import { Emblem } from './Logo';
 import Icon from './Icon';
 import { useCycle, usePrefersReducedMotion, useInView } from '../lib/motion';
-import { HERO_PILLARS, SCATTERED, OPERATING, STEPS, DASH_TILES, MODELS, PILOT_STAGES } from '../data/content';
+import { HERO_PILLARS, SCATTERED, OPERATING, STEPS, DASH_TILES, DASH_BARS, MODELS, PILOT_STAGES, PDI_MODELS, CHANGE_FLOW, SCOPE_CUSTOMERS, SCOPE_ARTEFACTS } from '../data/content';
 
-/* ======================= Hero canopy (original prodsecops.com geometry) ======================= */
+/* ======================= Hero canopy (original V Pilot canopy geometry) ======================= */
 const A = [235, 22]; const L = [36, 158]; const R = [434, 160]; const BL = [142, 254]; const BR = [326, 254];
 const PL = [197, 392]; const PR = [273, 392]; const C = [235, 392];
 const P = (...pts) => pts.map((p) => p.join(',')).join(' ');
@@ -25,7 +26,7 @@ export function HeroCanopy() {
     <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_210px]" onMouseLeave={() => setPaused(false)}>
       <div className="relative">
         <div className="halo left-1/4 top-1/3 h-56 w-56 bg-blue-500/25" aria-hidden="true" />
-        <svg viewBox="0 0 470 470" className="relative w-full" role="img" aria-label="Five V Pilot operating responsibilities supporting the managed secure workspace">
+        <svg viewBox="0 0 470 470" className="relative w-full" role="img" aria-label="Five NativePilot controls (identity, device, desktop model, approval and evidence) carrying your desktop estate">
           <defs>
             <linearGradient id="hcFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3B82F6" stopOpacity="0.95" /><stop offset="1" stopColor="#1D4ED8" stopOpacity="0.55" /></linearGradient>
             <radialGradient id="hcFlame" cx="50%" cy="78%" r="65%"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.45" stopColor="#9BE7F5" /><stop offset="1" stopColor="#0EA5E9" /></radialGradient>
@@ -56,8 +57,8 @@ export function HeroCanopy() {
           </g>
         </svg>
         <div className="mx-auto -mt-2 w-max rounded-xl border border-white/15 bg-navy-900/80 px-6 py-3 text-center backdrop-blur">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white">Securely piloted by V Pilot</p>
-          <p className="mt-0.5 text-xs font-semibold text-sky-300">Your workspace · one operating partner</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white">Natively piloted</p>
+          <p className="mt-0.5 text-xs font-semibold text-sky-300">Your desktop estate · your approvals</p>
         </div>
       </div>
       <div className="flex flex-col gap-3" aria-live="polite">
@@ -73,11 +74,11 @@ export function HeroCanopy() {
   );
 }
 
-/* ======================= Problem stage: scattered tools converge into one workspace ======================= */
+/* ======================= Problem stage: scattered infrastructure converges into one piloted estate ======================= */
 const SCATTER_POS = [[-34, -36, -8], [30, -38, 7], [-40, -6, 5], [38, -10, -6], [-32, 26, 9], [30, 28, -10], [-4, -44, 4], [4, 44, -5], [-18, 40, 6], [22, -24, -4]];
 export function ProblemStage() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px] [container-type:inline-size]" role="img" aria-label="Scattered tools and improvised support converge into one managed secure workspace operated by V Pilot">
+    <div className="relative mx-auto aspect-square w-full max-w-[560px] [container-type:inline-size]" role="img" aria-label="Scattered desktop infrastructure converges into one piloted desktop estate">
       <svg viewBox="0 0 600 600" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs><radialGradient id="psGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#B08A4E" stopOpacity="0.18" /><stop offset="1" stopColor="#B08A4E" stopOpacity="0" /></radialGradient></defs>
         <circle cx="300" cy="300" r="290" fill="url(#psGlow)" />
@@ -94,8 +95,8 @@ export function ProblemStage() {
           <div className="relative rounded-[36px] bg-gradient-to-br from-navy to-navy-950 p-6 shadow-glow ring-1 ring-gold/30">
             <Emblem reversed float className="h-28 w-28 sm:h-40 sm:w-40" />
           </div>
-          <p className="mt-5 text-center text-sm font-extrabold uppercase tracking-[0.22em] text-navy">One managed secure workspace</p>
-          <p className="text-center text-xs font-semibold text-gold-600">Operated by one V Pilot team</p>
+          <p className="mt-5 text-center text-sm font-extrabold uppercase tracking-[0.22em] text-navy">One piloted desktop estate</p>
+          <p className="text-center text-xs font-semibold text-gold-600">Three models · one control plane</p>
         </div>
       </div>
     </div>
@@ -162,7 +163,7 @@ export function SixSteps({ dark = true }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]" onMouseLeave={() => setPaused(false)}>
       <Reveal variant="reveal-scale" className="relative mx-auto w-full max-w-[460px]">
-        <svg viewBox="0 0 440 440" className="w-full" role="img" aria-label="Six operating steps closing around a managed native device">
+        <svg viewBox="0 0 440 440" className="w-full" role="img" aria-label="Six NativePilot controls closing around a governed desktop">
           <defs>
             <radialGradient id="ssGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#38BDF8" stopOpacity="0.35" /><stop offset="1" stopColor="#38BDF8" stopOpacity="0" /></radialGradient>
             <linearGradient id="ssScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1C4A7A" /><stop offset="1" stopColor="#071628" /></linearGradient>
@@ -188,7 +189,7 @@ export function SixSteps({ dark = true }) {
           <path d="M220 204 l11 4.5 v8 c0 7 -4.5 11 -11 13 c-6.5 -2 -11 -6 -11 -13 v-8 z" fill="none" stroke="#D9BE8C" strokeWidth="2" />
           <polyline points="214.5,217 219,221.5 226.5,212.5" fill="none" stroke="#5AA83C" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <p className={`mt-2 text-center text-xs font-bold uppercase tracking-[0.2em] ${dark ? 'text-slate-400' : 'text-mist'}`}>Managed native device · serverless core</p>
+        <p className={`mt-2 text-center text-xs font-bold uppercase tracking-[0.2em] ${dark ? 'text-slate-400' : 'text-mist'}`}>Governed desktop · Model A, B or C</p>
       </Reveal>
       <ol className="space-y-2.5">
         {STEPS.map((s, i) => { const on = active === i; return (
@@ -210,18 +211,13 @@ export function SixSteps({ dark = true }) {
 }
 
 /* ======================= Leadership view: an illustrative operations dashboard ======================= */
-const DASH_BARS = [
-  { label: 'Devices on agreed baseline', w: '86%' },
-  { label: 'Patches applied this cycle', w: '92%' },
-  { label: 'Requests resolved', w: '78%' },
-];
 export function LeadershipView() {
   const [ref, seen] = useInView(0.25);
   const [active, setActive, setPaused] = useCycle(DASH_TILES.length, 2200);
   const [month, setMonth] = useState('This month');
   useEffect(() => { setMonth(new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric' })); }, []);
   return (
-    <div ref={ref} className={`dash ${seen ? 'is-live' : ''}`} onMouseLeave={() => setPaused(false)} role="img" aria-label="Illustrative leadership view of the managed secure workspace">
+    <div ref={ref} className={`dash ${seen ? 'is-live' : ''}`} onMouseLeave={() => setPaused(false)} role="group" aria-label="Illustrative leadership view of the NativePilot desktop estate">
       <div className="dash-scan" aria-hidden="true" />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
         <div className="flex items-center gap-3">

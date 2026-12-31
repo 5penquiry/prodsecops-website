@@ -40,7 +40,7 @@ export default function PilotPage() {
       <section className="relative overflow-hidden bg-navy py-24 text-white">
         <div className="hex-grid absolute inset-0" aria-hidden="true" />
         <div className="shell relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <SectionHead dark eyebrow="Deliverable 05" title="The Leadership Assurance Report." lede="Workspace, security, operations and governance on one view: what is in scope, what changed, open exceptions and the decisions that are yours." />
+          <SectionHead dark eyebrow="Deliverable 05" title="The Leadership Assurance Report." lede="Identities, devices, desktop models and changes on one view: what is in scope, what changed, open exceptions and the decisions that are yours." />
           <Reveal variant="reveal-scale"><LeadershipView /></Reveal>
         </div>
       </section>
@@ -64,14 +64,14 @@ export default function PilotPage() {
         <div className="shell grid gap-6 lg:grid-cols-2">
           <Reveal className="card !p-8">
             <p className="eyebrow">Designed for</p>
-            <h2 className="mt-3 text-2xl font-bold text-navy">Growing organisations that:</h2>
+            <h2 className="mt-3 text-2xl font-bold text-navy">Organisations that:</h2>
             <ul className="mt-6 space-y-3 text-ink">{PILOT_FIT.map((f) => <Check key={f}>{f}</Check>)}</ul>
           </Reveal>
           <Reveal delay={120} className="card !p-8">
             <p className="eyebrow">Not automatically suitable</p>
             <h2 className="mt-3 text-2xl font-bold text-navy">Where representative workloads depend on:</h2>
             <ul className="mt-6 space-y-3 text-ink">{PILOT_NOT_FIT.map((f) => <li key={f} className="flex items-start gap-3"><span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy/10 text-navy"><Icon name="x" className="h-3 w-3" /></span>{f}</li>)}</ul>
-            <p className="mt-6 border-t border-navy/10 pt-4 text-sm text-mist">These environments may indicate <span className="font-semibold text-navy">PUDICA Autonomy</span> or a combined architecture. We assess suitability rather than force a fit.</p>
+            <p className="mt-6 border-t border-navy/10 pt-4 text-sm text-mist">These environments may need retained infrastructure or another <span className="font-semibold text-navy">PUDICA Autonomy</span> domain. We assess suitability rather than force a fit.</p>
           </Reveal>
         </div>
         <Reveal className="shell mt-12 flex flex-col items-center gap-3 text-center">

@@ -1,13 +1,15 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
 
-/** Canopy = V Pilot expertise · five strings = the operating package · basket lamp = continuous operation · core = your workspace. */
+/** NativePilot emblem — the V Pilot parachute, engineered for controlled flight rather than emergency recovery.
+ *  Canopy = V Pilot expertise · five steering lines = identity, device integrity, personal data, approval, evidence ·
+ *  basket lamp = continuous operation · basket = your desktop estate · N = NativePilot · green check = validated integrity. */
 export function Emblem({ className = 'h-12 w-12', reversed = false, float = false, animate = false, ...rest }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [s1, s2, s3] = reversed ? ['#6FA3D8', '#3E78B5', '#4F89C4'] : ['#2A5F96', '#102F51', '#1C4A7A'];
   const rig = reversed ? '#FFFFFF' : '#102F51';
   const core = reversed ? '#FFFFFF' : '#102F51';
-  const z = reversed ? '#102F51' : '#FFFFFF';
+  const mono = reversed ? '#102F51' : '#FFFFFF';
   const hem = reversed ? '#102F51' : '#F7F5F0';
   const strings = ['M16 74 L74 140', 'M58 84 L87 140', 'M100 82 L100 106', 'M142 84 L113 140', 'M184 74 L126 140'];
   return (
@@ -29,7 +31,7 @@ export function Emblem({ className = 'h-12 w-12', reversed = false, float = fals
         <polygon points="74,140 126,140 138,164 126,188 74,188 62,164" fill={core} />
         <ellipse cx="100" cy="140" rx="19" ry="4.5" fill="none" stroke="#00A9C6" strokeWidth="2" />
         <path d="M100 108 C89 121 88 133 100 141 C112 133 111 121 100 108Z" fill={`url(#f${uid})`} stroke={hem} strokeWidth="1.2" className="emblem-flame" />
-        <polygon points="86,151 114,151 114,157 96,177 115,177 115,183 85,183 85,177 103,157 86,157" fill={z} />
+        <polygon points="85,151 92,151 108,172 108,151 115,151 115,183 108,183 92,162 92,183 85,183" fill={mono} />
         <circle cx="127" cy="182" r="10" fill="#5AA83C" stroke={hem} strokeWidth="2.5" />
         <polyline points="122,182 126,186 132,178" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </g>
@@ -39,16 +41,16 @@ export function Emblem({ className = 'h-12 w-12', reversed = false, float = fals
 
 export function Wordmark({ reversed = false, className = 'h-10' }) {
   return (
-    <svg viewBox="0 0 220 86" className={className} role="img" aria-label="zPilot Cloud">
-      <text x="0" y="52" fontFamily="Inter, Segoe UI, Arial, sans-serif" fontSize="60" fontWeight="800" fill={reversed ? '#FFFFFF' : '#102F51'} textLength="214" lengthAdjust="spacingAndGlyphs">zPilot</text>
-      <text x="3" y="82" fontFamily="Inter, Segoe UI, Arial, sans-serif" fontSize="21" fontWeight="700" fill={reversed ? '#D9BE8C' : '#B08A4E'} textLength="208" lengthAdjust="spacing">CLOUD</text>
+    <svg viewBox="0 0 300 86" className={className} role="img" aria-label="NativePilot">
+      <text x="0" y="52" fontFamily="Inter, Segoe UI, Arial, sans-serif" fontSize="58" fontWeight="800" fill={reversed ? '#FFFFFF' : '#102F51'} textLength="294" lengthAdjust="spacingAndGlyphs">Native<tspan fill={reversed ? '#D9BE8C' : '#B08A4E'}>Pilot</tspan></text>
+      <text x="3" y="82" fontFamily="Inter, Segoe UI, Arial, sans-serif" fontSize="19" fontWeight="700" fill={reversed ? '#9FB4C9' : '#607286'} textLength="288" lengthAdjust="spacing">PILOTED DESKTOPS</text>
     </svg>
   );
 }
 
 export default function Logo({ reversed = false, className = '' }) {
   return (
-    <Link to="/" aria-label="zPilot Cloud home" className={`brand-link inline-flex shrink-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${className}`}>
+    <Link to="/" aria-label="NativePilot home" className={`brand-link inline-flex shrink-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${className}`}>
       <Emblem className="emblem h-[52px] w-[52px]" reversed={reversed} animate />
       <Wordmark reversed={reversed} className="h-[36px] w-auto" />
     </Link>

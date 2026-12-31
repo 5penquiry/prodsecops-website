@@ -16,6 +16,12 @@ const ICONS = {
   alert: 'M12 3l10 18H2zM12 10v5M12 18h.01',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   x: 'M6 6l12 12M18 6L6 18',
+  desktop: 'M3 4h18v12H3zM8 20h8M12 16v4',
+  key: 'M15 7a4 4 0 1 1-3.6 5.7L4 20v-3h3v-3h3l1.4-1.4M16 7h.01',
+  flow: 'M4 5h5v5H4zM15 14h5v5h-5zM9 7.5h3.5a2.5 2.5 0 0 1 2.5 2.5v4',
+  building: 'M4 21V5l8-3 8 3v16M2 21h20M9 8h.01M15 8h.01M9 12h.01M15 12h.01M10 21v-4h4v4',
+  network: 'M12 3v6M5 21v-4h14v4M12 13v4M9 9h6v4H9z',
+  canopy: 'M3 11a9 7 0 0 1 18 0M3 11l7 8M21 11l-7 8M12 11v8M9 19h6v2H9z',
 };
 export function Icon({ name, className = 'h-6 w-6' }) {
   return (
