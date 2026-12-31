@@ -9,9 +9,9 @@ export function PlanCards() {
     <div className="grid gap-5 md:grid-cols-3">
       {MODELS.map((m, i) => (
         <Reveal key={m.key} id={m.key} delay={i * 120} className={m.featured ? 'relative flex flex-col overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-navy to-navy-950 p-7 text-white shadow-glow' : 'card card-hover flex flex-col !p-7'}>
-          {m.featured && <span className="absolute right-5 top-5 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Most chosen</span>}
-          <span className={m.featured ? 'inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-gold-300' : 'icon-tile'}><Icon name={m.key === 'managed' ? 'layers' : m.key === 'governed' ? 'doc' : 'apps'} className="h-5 w-5" /></span>
-          <p className={`mt-5 text-xs font-bold uppercase tracking-[0.18em] ${m.featured ? 'text-gold-300' : 'text-gold-600'}`}>Package {i + 1} · {m.goal}</p>
+          {m.featured && <span className="absolute right-5 top-5 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{m.badge || 'Recommended'}</span>}
+          <span className={m.featured ? 'inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-gold-300' : 'icon-tile'}><Icon name={m.icon || 'layers'} className="h-5 w-5" /></span>
+          <p className={`mt-5 text-xs font-bold uppercase tracking-[0.18em] ${m.featured ? 'text-gold-300' : 'text-gold-600'}`}>Model {i + 1} · {m.goal}</p>
           <h3 className={`mt-1 text-2xl font-extrabold ${m.featured ? 'text-white' : 'text-navy'}`}>{m.name}</h3>
           <p className={`mt-2 font-semibold ${m.featured ? 'text-slate-100' : 'text-ink'}`}>{m.line}</p>
           <p className={`mt-2 text-sm ${m.featured ? 'text-slate-300' : 'text-mist'}`}>{m.for}</p>
@@ -41,7 +41,7 @@ export function PlanSelector() {
     <div id="selector" className="overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-lift">
       <div className="grid lg:grid-cols-[1.15fr_1fr]">
         <div className="p-8 sm:p-10">
-          <p className="eyebrow">Find your package</p>
+          <p className="eyebrow">Find your delivery model</p>
           <h3 className="mt-3 text-2xl font-bold text-navy">Two questions. One recommendation.</h3>
           <div className="step-bar mt-6"><span style={{ width: `${(step - 1) * 50}%` }} /></div>
           <fieldset className="mt-8">
@@ -63,8 +63,8 @@ export function PlanSelector() {
           </fieldset>
         </div>
         <div className="hex-grid relative flex flex-col justify-center bg-navy p-8 text-white sm:p-10" aria-live="polite">
-          {!(band && need) && !beyond && <div><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-2xl font-bold">Answer two questions to see the package that fits.</p><p className="mt-3 text-slate-300">Most organisations start with a secure workspace pilot before choosing a package.</p></div>}
-          {beyond && <div key="beyond" className="recommend-enter"><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-3xl font-extrabold">Let's design it together.</p><p className="mt-3 text-slate-300">For larger or server-based estates, V Pilot may combine zPilot Cloud with PUDICA Autonomy and 5Pilot Govern.</p><div className="mt-8"><CTA to="/contact?plan=enterprise">Talk to V Pilot</CTA></div></div>}
+          {!(band && need) && !beyond && <div><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-2xl font-bold">Answer two questions to see the delivery model that fits.</p><p className="mt-3 text-slate-300">Most organisations start with a desktop pilot before choosing a delivery model.</p></div>}
+          {beyond && <div key="beyond" className="recommend-enter"><p className="text-sm font-semibold text-gold-300">Your recommendation</p><p className="mt-3 text-3xl font-extrabold">Let's design it together.</p><p className="mt-3 text-slate-300">For larger estates, V Pilot designs NativePilot alongside the other PUDICA Autonomy domains your organisation needs.</p><div className="mt-8"><CTA to="/contact?plan=enterprise">Talk to V Pilot</CTA></div></div>}
           {band && need && !beyond && model && (
             <div key={`${band}-${need}`} className="recommend-enter">
               <p className="text-sm font-semibold text-gold-300">Your recommendation</p>
@@ -72,7 +72,7 @@ export function PlanSelector() {
               <p className="mt-2 text-slate-300">{model.name} for {bandObj.range.toLowerCase()}</p>
               <p className="mt-5 font-semibold">{model.line}</p>
               <ul className="mt-5 space-y-2.5 text-sm">{model.highlights.slice(0, 5).map((h) => <Check key={h} dark>{h}</Check>)}</ul>
-              <div className="mt-8 flex flex-wrap gap-3"><CTA to={`/contact?plan=${model.key}&size=${band}`}>{PILOT_CTA}</CTA><CTA to="/packages#compare" variant="ghost">Compare packages</CTA></div>
+              <div className="mt-8 flex flex-wrap gap-3"><CTA to={`/contact?plan=${model.key}&size=${band}`}>{PILOT_CTA}</CTA><CTA to="/packages#compare" variant="ghost">Compare delivery models</CTA></div>
             </div>
           )}
         </div>
@@ -89,8 +89,8 @@ export function PlanMatrix() {
   return (
     <div id="compare" className="overflow-x-auto rounded-2xl border border-navy/10 bg-white shadow-soft">
       <table className="w-full min-w-[680px] text-sm">
-        <caption className="sr-only">Comparison of zPilot Managed, Governed and Assured</caption>
-        <thead><tr className="bg-navy text-white"><th scope="col" className="px-5 py-4 text-left font-semibold">What V Pilot operates for you</th>{MODELS.map((m) => <th scope="col" key={m.key} className={`w-[20%] px-4 py-4 text-center font-semibold ${m.featured ? 'bg-gold' : ''}`}>{m.short}</th>)}</tr></thead>
+        <caption className="sr-only">Comparison of NativePilot Essentials, Co-Managed and Managed</caption>
+        <thead><tr className="bg-navy text-white"><th scope="col" className="px-5 py-4 text-left font-semibold">What is included</th>{MODELS.map((m) => <th scope="col" key={m.key} className={`w-[20%] px-4 py-4 text-center font-semibold ${m.featured ? 'bg-gold' : ''}`}>{m.short}</th>)}</tr></thead>
         <tbody>
           {PLAN_MATRIX.map((r, i) => (
             <Fragment key={r.group || r.feature}>

@@ -1,0 +1,33 @@
+/* NativePilot v1.1 — controlled-flight & privacy motion layer (plain CSS, imported by FlightMotion.jsx). */
+.story-card { transition: border-color 480ms cubic-bezier(0.16,1,0.3,1), background 480ms, transform 480ms cubic-bezier(0.16,1,0.3,1); }
+.story-card.on { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(176,138,78,0.35), 0 20px 60px -20px rgba(176,138,78,0.45); }
+.story-card:focus-visible, .route-tab:focus-visible, .priv-tab:focus-visible { outline: 2px solid #B08A4E; outline-offset: 2px; }
+.stat-card { transition: opacity 480ms, border-color 480ms, background 480ms, transform 480ms cubic-bezier(0.16,1,0.3,1); }
+.stat-card.on { transform: translateY(-3px); }
+.route-tab { transition: background 300ms, color 300ms, box-shadow 300ms; }
+.flight-layer { opacity: 0.06; transition: opacity 700ms cubic-bezier(0.16,1,0.3,1); }
+.flight-layer.on { opacity: 1; }
+.heavy-path { stroke-dasharray: 5 7; }
+.heavy-path.on { animation: fmFlow 1.6s linear infinite; }
+.flight-arc { stroke-dasharray: 8 10; }
+.flight-arc.on { animation: fmFlow 1.2s linear infinite; }
+@keyframes fmFlow { to { stroke-dashoffset: -36; } }
+.flight-layer.on .steer-chip { animation: fmChip 700ms cubic-bezier(0.16,1,0.3,1) both; animation-delay: var(--d, 0ms); }
+@keyframes fmChip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.land-pulse { transform-box: fill-box; transform-origin: center; animation: fmLand 2.4s ease-out infinite; }
+@keyframes fmLand { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+.priv-spoke { stroke-dasharray: 4 8; opacity: 0.55; }
+.priv-spoke.on { animation: fmFlow 1.4s linear infinite; animation-delay: var(--d, 0ms); }
+.priv-dot { transition: fill 480ms cubic-bezier(0.16,1,0.3,1); }
+.priv-ring { transform-box: fill-box; transform-origin: center; animation: fmRing 2.6s ease-out infinite; }
+@keyframes fmRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+.priv-tab { transition: background 300ms, border-color 300ms, color 300ms, transform 180ms; }
+.priv-tab:hover { transform: translateY(-2px); }
+.today-pin { animation: fmPin 2s ease-in-out infinite; }
+@keyframes fmPin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .heavy-path.on, .flight-arc.on, .priv-spoke.on, .today-pin { animation: none !important; }
+  .land-pulse, .priv-ring { animation: none !important; opacity: 0.5; }
+  .flight-layer.on .steer-chip { animation: none !important; opacity: 1; }
+  .story-card, .flight-layer, .priv-dot, .priv-tab, .stat-card { transition: none !important; }
+}

@@ -3,23 +3,24 @@
 @tailwind utilities;
 
 /* =========================================================================
-   zPilot Cloud motion design system · v6.0
-   Category: the managed secure workspace, built on a serverless zero-trust
-   core and operated by V Pilot.
-   Narrative layers: outcome → operating partner → architecture → visible
-   operations → governance path → evidence → pilot → portfolio.
+   NativePilot motion design system · v1.0 (evolved from the V Pilot v6 system)
+   Category: Piloted Desktop Infrastructure — the right desktop for every
+   persona, Microsoft-native controls, customer-approved change, evidence.
+   Narrative layers: problem → three desktop models → honest limits → six
+   controls → governed change → customer scope → visible operations →
+   delivery models → assurance → pilot → PUDICA Autonomy.
 
    Motion vocabulary (each motion explains one idea):
-   - Hero canopy      V Pilot carries the workspace; five pillars light in turn
-   - Problem lines    the business grows line by line; tools scatter, then converge
-   - Operating orbit  four responsibilities orbit one accountable team
-   - Six steps        six rings close around a native device, one per step
-   - Leadership view  a dashboard assembles: tiles rise, bars fill, status settles
-   - Governance path  Managed → Governed → Assured, a current flows between steps
+   - Hero canopy      the parachute carries the estate; five strings light in turn
+   - Problem stage    desktop sprawl scatters, then converges into one estate
+   - Desktop models   flows show where work EXECUTES for Model A, B and C
+   - Six steps        six rings close around a governed desktop
+   - Change flow      a change advances; nothing deploys before the approval gate
+   - Scope lens       select a customer; only that customer's artefacts appear
+   - Operating orbit  five responsibilities around one accountable team
+   - Leadership view  a dashboard assembles: tiles rise, bars fill
+   - Delivery path    Platform → Co-Managed → Managed
    - Pilot journey    six stages advance along a rail; each issues a deliverable
-   - Portfolio rail   a gold current flows from the provider to three platforms
-   Surfaces: premium cards (soft inner glow, icon tile, hover lift + sheen).
-   No coloured edge stripes anywhere.
    Tokens: ease-out arrivals · ease-in-out loops · 180 / 480 / 900 ms.
    Everything respects prefers-reduced-motion.
    ========================================================================= */
@@ -265,4 +266,40 @@ section[id], div[id], article[id], li[id] { scroll-margin-top: 112px; }
 .orbit-node { max-width: 10.5rem; }
 @media (max-width: 639px) {
   .orbit-node { padding: 0.5rem; border-radius: 0.85rem; }
+}
+
+/* =========================================================================
+   NativePilot v1.0 — PDI motion layer
+   Desktop models (where work executes), change flow (approval gate),
+   scope lens (customer separation). All decorative; reduced-motion safe.
+   ========================================================================= */
+.pdi-path { stroke-dasharray: 6 9; opacity: 0.16; transition: opacity var(--dur-base) var(--ease-out), stroke-width var(--dur-base); }
+.pdi-path.on { opacity: 1; animation: pdiFlow 1.1s linear infinite; }
+.pdi-policy { stroke-dasharray: 2 6; animation: pdiFlow 2.6s linear infinite reverse; transition: stroke-opacity var(--dur-base); }
+@keyframes pdiFlow { to { stroke-dashoffset: -30; } }
+.pdi-node { opacity: 0.3; transition: opacity var(--dur-base) var(--ease-out); }
+.pdi-node.on { opacity: 1; }
+.pdi-fade { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.runs-ring { transform-box: fill-box; transform-origin: center; animation: runsPulse 2.2s var(--ease-out) infinite; }
+@keyframes runsPulse { 0% { transform: scale(0.75); opacity: 0.95; } 100% { transform: scale(1.55); opacity: 0; } }
+.pdi-tab { transition: transform var(--dur-fast) var(--ease-out), background var(--dur-base), border-color var(--dur-base); }
+.pdi-tab:hover { transform: translateY(-2px); }
+.pdi-tab:focus-visible, .scope-team:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pdi-timer { width: 0; animation: pdiTimer 5.6s linear forwards; }
+@keyframes pdiTimer { to { width: 100%; } }
+.journey-dot.gate { box-shadow: 0 0 0 4px rgba(176,138,78,0.18); }
+.ledger-row { animation: ledgerIn 0.5s var(--ease-out) both; }
+@keyframes ledgerIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.gate-pop { animation: gatePop 0.6s var(--ease-out) both; }
+@keyframes gatePop { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
+.scope-team { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), border-color var(--dur-base), background var(--dur-base); }
+.scope-team.off { opacity: 0.55; }
+.scope-team.off:hover { opacity: 0.85; }
+.scope-team.on { transform: translateX(6px); }
+.scope-beam { height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); background-size: 200% 100%; animation: beam 1.8s linear infinite; }
+@keyframes beam { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pdi-path.on, .pdi-policy, .scope-beam { animation: none !important; }
+  .runs-ring { animation: none !important; opacity: 0.7; }
+  .pdi-timer { animation: none !important; width: 100%; }
 }

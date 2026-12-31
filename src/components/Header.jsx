@@ -69,10 +69,13 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50" ref={navRef}>
       <div className="hidden bg-navy-950 text-[11px] text-slate-400 md:block">
-        <div className="shell flex h-7 items-center justify-end gap-5">
-          <a href="https://pudica.io" className="link-underline hover:text-white">PUDICA Autonomy</a>
-          <a href="https://5pilot.com" className="link-underline hover:text-white">5Pilot Govern</a>
-          <a href="https://vpilot.org" className="link-underline hover:text-white">vpilot.org</a>
+        <div className="shell flex h-7 items-center justify-between gap-5">
+          <p className="truncate"><span className="font-semibold text-gold-300">NativePilot</span> · Piloted Desktop Infrastructure · the Workspace &amp; Identity domain of <a href="https://pudica.io" className="link-underline text-slate-300 hover:text-white">PUDICA Autonomy</a> · <Link to="/dpdp-protection" className="link-underline text-slate-300 hover:text-white">DPDP-ready</Link></p>
+          <div className="flex shrink-0 items-center gap-5">
+            <a href="https://5pilot.com" className="link-underline hover:text-white">5pilot.com</a>
+            <a href="https://prodsecops.com" className="link-underline hover:text-white">prodsecops.com</a>
+            <a href="https://vpilot.org" className="link-underline hover:text-white">vpilot.org</a>
+          </div>
         </div>
       </div>
       <nav aria-label="Main" className="nav-metal">
@@ -81,7 +84,7 @@ export default function Header() {
           <ul className="ml-auto hidden items-center gap-0.5 lg:flex">
             {NAV.map((item) => (
               <li key={item.label} onMouseEnter={() => enter(item.label)} onMouseLeave={leave}>
-                <button type="button" aria-expanded={openMenu === item.label} onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)} className={`${navCls} ${openMenu === item.label ? 'is-open' : ''} ${isActive(item.to) ? 'is-active' : ''}`}>{item.label}<Chevron open={openMenu === item.label} /></button>
+                <button type="button" aria-expanded={openMenu === item.label} aria-haspopup="true" onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)} className={`${navCls} ${openMenu === item.label ? 'is-open' : ''} ${isActive(item.to) ? 'is-active' : ''}`}>{item.label}<Chevron open={openMenu === item.label} /></button>
                 <MegaPanel item={item} open={openMenu === item.label} />
               </li>
             ))}
